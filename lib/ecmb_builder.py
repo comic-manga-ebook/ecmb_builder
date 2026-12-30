@@ -113,13 +113,13 @@ class ecmbBuilder(ecmbBuilderBase):
     def _set_cover(self, book: ecmbBook, resize_method: ecmbBuilderResizeBase, volume_dir: str) -> None:
         volume_dir = self._source_dir + volume_dir
 
-        image_list = ecmbBuilderUtils.list_files(volume_dir, None, r'^(f|front|cover_front)[.](jpg|jpeg|png|webp)$', 0)
+        image_list = ecmbBuilderUtils.list_files(volume_dir, None, r'^(f|front|cover_front)[.](jpg|jpeg|png|webp|avif)$', 0)
         if len(image_list):
             image_path = image_list[0]['path'] + image_list[0]['name']
             image = resize_method.process(image_path)
             book.content.set_cover_front(image)
 
-        image_list = ecmbBuilderUtils.list_files(volume_dir, None, r'^(r|rear|cover_rear)[.](jpg|jpeg|png|webp)$', 0)
+        image_list = ecmbBuilderUtils.list_files(volume_dir, None, r'^(r|rear|cover_rear)[.](jpg|jpeg|png|webp|avif)$', 0)
         if len(image_list):
             image_path = image_list[0]['path'] + image_list[0]['name']
             image = resize_method.process(image_path)

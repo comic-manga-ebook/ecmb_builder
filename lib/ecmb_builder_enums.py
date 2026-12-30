@@ -43,3 +43,11 @@ class INIT_TYPE(Enum):
     TRANSLATED = 'translated'
     FULL = 'full'
     PRO = 'pro'
+
+
+class CONVERT_TYPE(Enum):
+    JPG = 'jpg'
+    JPEG = 'jpeg'
+    PNG = 'png'
+    WEBP = 'webp'
+    AVIF = 'avif'

@@ -92,7 +92,7 @@ class ecmbBuilderConfig():
 
 
     def _load_config(self) -> None:
-        builder_path = str(path.Path(__file__).abspath().parent.parent) + '\\'
+        builder_path = str(path.Path(os.path.abspath(__file__)).parent.parent) + '\\'
 
         try: 
             with open(builder_path + 'ecmb_builder_config.yml', 'r') as file:
@@ -109,7 +109,7 @@ class ecmbBuilderConfig():
             if not re.search(r'[:]', source_dir):
                 source_dir = builder_path + source_dir
 
-            self._source_dir = str(path.Path(source_dir).abspath()) +  '\\'
+            self._source_dir = str(os.path.abspath(source_dir)) +  '\\'
             
             if not os.path.isdir(self._source_dir):
                 ecmbUtils.raise_exception('source-dir was not found!')
@@ -121,7 +121,7 @@ class ecmbBuilderConfig():
             if not re.search(r'[:]', output_dir):
                 output_dir = builder_path + output_dir
 
-            self._output_dir = str(path.Path(output_dir).abspath()) +  '\\'
+            self._output_dir = str(os.path.abspath(output_dir)) +  '\\'
             
             if not os.path.isdir(self._output_dir):
                 ecmbUtils.raise_exception('output-dir was not found!')
@@ -147,7 +147,7 @@ class ecmbBuilderConfig():
     
 
     def _load_resize_methods(self) -> None:
-        resize_path = str(path.Path(__file__).abspath().parent) + '\\resize'
+        resize_path = str(path.Path(os.path.abspath(__file__)).parent) + '\\resize'
         file_list = ecmbBuilderUtils.list_files(resize_path, None, r'^ecmb_builder_resize_(?!base)[a-z]+\.py$', 0)
         
         self._resize_methods = {}

@@ -66,9 +66,10 @@ class ecmbBuilderBase():
             else:
                 level1_folders.append(folder)
 
+        if len(level0_folders) == 0:
+            raise ecmbException('No folders available!')
+        
         if len(level0_folders) > len(level1_folders):  
-            if len(level0_folders) == 0:
-                raise ecmbException('No chapter-folders available!')
             self._check_empty_folders(level0_folders)
             return (level0_folders, None)
         else:
@@ -92,21 +93,21 @@ class ecmbBuilderBase():
         return ecmbBuilderUtils.list_dirs_recursive(self._source_dir_pro, r'^(?!__).+$')
         
     
-    def _get_image_list(self, path: str) -> list:
-        return ecmbBuilderUtils.list_files(path, None, r'^(?!__).+[.](jpg|jpeg|png|webp)$', 0)
+    def _get_image_list(self, path: str, max_recursive_level: int = 0) -> list:
+        return ecmbBuilderUtils.list_files(path, None, r'^(?!__).+[.](jpg|jpeg|png|webp|avif)$', max_recursive_level)
     
     
     def _get_tree_list(self) -> list:
-        return ecmbBuilderUtils.list_tree_recursive(self._source_dir_pro, r'^(?!__).+$', r'^(?!__).+[.](jpg|jpeg|png|webp)$')
+        return ecmbBuilderUtils.list_tree_recursive(self._source_dir_pro, r'^(?!__).+$', r'^(?!__).+[.](jpg|jpeg|png|webp|avif)$')
 
 
     def _set_dirs(self, folder_name: str) -> None:
-        source_dir = str(path.Path(self._builder_config.source_dir + folder_name).abspath()) + '\\'
+        source_dir = str(os.path.abspath(self._builder_config.source_dir + folder_name)) + '\\'
         if not os.path.isdir(source_dir):
             raise ecmbException(f'Comic/Manga folder "{folder_name}" was not found!')
         
-        output_dir = str(path.Path(self._builder_config.output_dir + folder_name).abspath()) + '\\'
-        output_dir = str(path.Path(output_dir + '..\\').abspath()) + '\\'
+        output_dir = str(os.path.abspath(self._builder_config.output_dir + folder_name)) + '\\'
+        output_dir = str(os.path.abspath(output_dir + '..\\')) + '\\'
 
         self._folder_name = folder_name
         self._source_dir = source_dir

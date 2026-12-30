@@ -2,5 +2,5 @@ ecmblib>=1.0
 invoke
 tqdm
 pyyaml
-pillow
+pillow>=13.0.0
 path
