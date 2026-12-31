@@ -33,6 +33,7 @@ class RENAME_ITEMS(Enum):
 
 class RENAME_TYPE(Enum):
     PREFIX = 'prefix'
+    CLEAN = 'clean'
     RENAME = 'rename'
     REVERSE = 'reverse'
     ZEROPAD = 'zeropad'

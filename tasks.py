@@ -53,6 +53,10 @@ def prefix(ctx, rename_items: RENAME_ITEMS, folder_name):
     renameservice(ctx, RENAME_TYPE.PREFIX, rename_items, folder_name)
 
 @task()
+def clean(ctx, rename_items: RENAME_ITEMS, folder_name):
+    renameservice(ctx, RENAME_TYPE.CLEAN, rename_items, folder_name)
+
+@task()
 def reverse(ctx, rename_items: RENAME_ITEMS, folder_name):
     renameservice(ctx, RENAME_TYPE.REVERSE, rename_items, folder_name)
 

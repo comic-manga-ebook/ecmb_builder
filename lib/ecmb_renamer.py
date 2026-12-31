@@ -186,7 +186,7 @@ class ecmbRenamer(ecmbBuilderBase):
             prefix = 'img_'
             zfill = 6
 
-        if rename_type in [RENAME_TYPE.PREFIX.value, RENAME_TYPE.ZEROPAD.value, 'parse']:
+        if rename_type in [RENAME_TYPE.PREFIX.value, RENAME_TYPE.ZEROPAD.value, RENAME_TYPE.CLEAN.value, 'parse']:
             if rename_items == RENAME_ITEMS.VOLUMES.value:
                 regex = r'^volume_[0-9]+(_)?'
             if rename_items == RENAME_ITEMS.CHAPTERS.value:
@@ -232,6 +232,10 @@ class ecmbRenamer(ecmbBuilderBase):
                 elif rename_type == RENAME_TYPE.ZEROPAD.value:
                     new_name = prefix + (str(0).zfill(zfill)) + '0' + ('_'+ new_name if new_name else '')
                 else:
+                    if rename_type == RENAME_TYPE.CLEAN.value:
+                        new_name = re.sub(r'^(([cv][a-z]*)*[0-9._ -]*[0-9][0-9._ -]*)+', '', new_name, flags=re.IGNORECASE)
+                        new_name = re.sub(r'(\([a-z]+\)[ ]+\[[a-z ]+\])$', '', new_name, flags=re.IGNORECASE)
+                        new_name = new_name.strip('-_. ')
                     new_name = prefix + (str(cnt).zfill(zfill)) + '0' + ('_'+ new_name if new_name else '')
 
                 new_name += '.' + item.get('extension') if item.get('extension') else ''
