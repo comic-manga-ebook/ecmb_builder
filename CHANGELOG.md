@@ -1,4 +1,5 @@
-## Version 1.1:
+## Version 1.1 (01.01.2027):
+
 
 - support of avif images (requires Pillow >= 13.0.0)
 - new function "clean" to clean chapter-folders
