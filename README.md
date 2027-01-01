@@ -249,7 +249,7 @@ If there is a prologue, spacer-images you don't want to delete or the chapter st
 
 ### Test before build
 
-The file-format and the reader support doubl-pages on an uneven page and uneven page-count. But if you want to have a clean book, you can test it before build and add or delete spacer-images if needed.
+The file-format and the reader support double-pages on an uneven page and uneven page-count. But if you want to have a clean book, you can test it before build and add or delete spacer-images if needed.
 
 - open the folder "ecmb_builder"
 - open the git-console with right-click (like you have done before)
