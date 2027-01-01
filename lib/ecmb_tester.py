@@ -104,7 +104,7 @@ class ecmbTester(ecmbBuilderBase):
                 if (img_obj.width / img_obj.height) > double_aspect_ratio: 
                     if page % 2 == 1:
                         error = True
-                        print('\033[0;33;40m  -- uneven page: '+image['path'] + image['name'] + '\033[0m', flush=True)
+                        print('\033[0;33;40m  -- uneven page: '+image['path'].replace(self._source_dir, '') + image['name'] + '\033[0m', flush=True)
                     page += 2
                 else:
                     page += 1

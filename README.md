@@ -66,7 +66,7 @@ Your source-files have to be located in "comic_manga/source_dir" (if you didn't 
 
 - the file- and folder-names are sorted alphanumerically (like every file-system)
 - files and folders starting with "__" (2 underscores) are ignored in general
-- allowed image-extension: jpg, jpeg, png, webp
+- supported image-types: jpg, jpeg, png, webp, avif
 
 File-Structure:
 ```
@@ -115,14 +115,17 @@ If you have cover-images they have to have one of these names:
 | cover_front.jpg  | cover_rear.jpg  |
 | cover_front.png  | cover_rear.png  |
 | cover_front.webp | cover_rear.webp |
+| cover_front.avif | cover_rear.avif |
 | front.jpeg       | rear.jpeg       |
 | front.jpg        | rear.jpg        |
 | front.png        | rear.png        |
 | front.webp       | rear.webp       |
+| front.avif       | rear.avif       |
 | f.jpeg           | r.jpeg          |
 | f.jpg            | r.jpg           |
 | f.png            | r.png           |
 | f.webp           | r.webp          |
+| f.avif           | r.avif          |
 <br/>
 
 **Note!** If you have many books in your source-folder you can organize them in subfolders<br /><br />
@@ -136,6 +139,19 @@ You can [download demo source-files here](https://github.com/comic-manga-ebook/e
 ![Images](docs/images.jpg)
 
 <br />
+
+## Converting the images
+
+If the download book have mixed image-types (or in my case can't edit avif-files) you can convert images to a specific file-format. It doesn't affect the built book, but it will make it easier for you to prepare the build.
+Available target-formats are jpg, jpeg, png, webp, avif
+
+- open the folder "ecmb_builder"
+- open the git-console with right-click (like you have done before)
+- type `invoke convert [TARGET FORMAT] "[MY_BOOK_FOLDER]"` (e.g. `invoke convert jpg "Looking up to Magical Girls"`) and press `[ENTER]` to convert all images<br /><br/>
+  ![git_build](docs/git_convert.jpg)
+  
+<br />
+
 
 ## Using the file-cleaner
 Of course you want to clean that mess and the file-cleaner will make it easier for you. Files and folders starting with "__" (2 underscores) are ignored in general.
@@ -154,6 +170,8 @@ Functions will sort the names alphanumerically and will preserve their order.
   will prefix everything with 0000
 - `prefix`<br/>
   will prefix everything with an incremental zero-filled number e.g. 0010, 0020, 0030
+- `clean`<br/>
+  will prefix everything with an incremental zero-filled number and clean chapter and volume-number-prefixes, while keeping folder-names like "The beginning" (only usefull for chapter-folders)
 - `reverse`<br/>
   will prefix everything with an incremental zero-filled number in reverse order
 - `rename`<br/>
@@ -162,7 +180,7 @@ Functions will sort the names alphanumerically and will preserve their order.
 **Run it in git-console:**
 - open the folder "ecmb_builder"
 - open the git-console with right-click (like you have done before)
-- type `invoke [FUNCTION] [OBJECT] "[MY_BOOK_FOLDER]"` e.g. `invoke rename images "My_Book_Folder"` and press `[ENTER]`<br/><br/>
+- type `invoke [FUNCTION] [OBJECT] "[MY_BOOK_FOLDER]"` (e.g. `invoke rename images "Looking up to Magical Girls"`) and press `[ENTER]`<br/><br/>
 
 
 **Special Functions:**
@@ -229,13 +247,23 @@ Optional information you can leave empty, default or simply delete them if you d
 - what the hell is `"start_with": "my_image_name.jpg#left"` at the chapters?<br />
 If there is a prologue, spacer-images you don't want to delete or the chapter starts with a double-page-image it is good to specify where the reader-app should jump, if you click on a chapter. When I was building ePub-files it was really confusing that the chapter started with a "random" image instead of the chapter's title-image. For double-page-images you could use `#left`, `#right` or `#auto`<br/><br/>
 
+### Test before build
+
+The file-format and the reader support doubl-pages on an uneven page and uneven page-count. But if you want to have a clean book, you can test it before build and add or delete spacer-images if needed.
+
+- open the folder "ecmb_builder"
+- open the git-console with right-click (like you have done before)
+- type `invoke test "[MY_BOOK_FOLDER]"` and press `[ENTER]` to build all volumes<br />
+  type `invoke test "[MY_BOOK_FOLDER]" --volumes "1,2,5"` and press `[ENTER]` if you only want to build specific volumes<br /><br/>
+  ![git_build](docs/git_test.jpg)<br /><br />
+
 
 ### Build the book(s)
 
 - open the folder "ecmb_builder"
 - open the git-console with right-click (like you have done before)
-- type `invoke build "My_Book_Folder"` and press `[ENTER]` to build all volumes<br />
-  type `invoke build "My_Book_Folder" --volumes "1,2,5"` and press `[ENTER]` if you only want to build specific volumes<br /><br/>
+- type `invoke build "[MY_BOOK_FOLDER]"` and press `[ENTER]` to build all volumes<br />
+  type `invoke build "[MY_BOOK_FOLDER]" --volumes "1,2,5"` and press `[ENTER]` if you only want to build specific volumes<br /><br/>
   ![git_build](docs/git_build.jpg)<br /><br />
 - Done - your files are in the output-dir! __* yippee *__<br /><br/>
   ![build](docs/build.jpg)
@@ -331,7 +359,7 @@ Optional information you can leave empty, default or simply delete them if you d
 
 - open the folder "ecmb_builder"
 - open the git-console with right-click (like you have done before)
-- type `invoke build "My_Book_Folder"` and press `[ENTER]` to build the book
+- type `invoke build "[MY_BOOK_FOLDER]"` and press `[ENTER]` to build the book
 - Done - your book is in the output-dir! __* yippee *__
 
 <br/>
